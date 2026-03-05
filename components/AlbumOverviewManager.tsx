@@ -7,10 +7,13 @@ import { ITunesAlbum, ITunesAPIFetchStatus } from "@/lib/types";
 
 export function AlbumOverviewManager() {
     const [searchQuery, setSearchQuery] = useState("");
-    const searchResult:ITunesAPIFetchStatus<ITunesAlbum> = useDebouncedAlbums(searchQuery);
+    const searchResult: ITunesAPIFetchStatus<ITunesAlbum> = useDebouncedAlbums(searchQuery);
+    const hasSearched = searchQuery.length > 0;
+
     function handleSearchInputChange(event: React.ChangeEvent<HTMLInputElement>) {
         setSearchQuery(event.target.value);
     }
+
     let adaptiveContent: JSX.Element = <div></div>;
     switch (searchResult.status) {
         case "idle":
@@ -45,10 +48,16 @@ export function AlbumOverviewManager() {
             );
             break;
     }
+
     return (
-        <div className="flex flex-col items-center gap-4">
-            <AlbumSearchbar inputChangeHandler={handleSearchInputChange}></AlbumSearchbar>
-            {adaptiveContent}
+        <div className={`flex flex-col items-center transition-all duration-300 ${hasSearched ? "" : "justify-center min-h-[calc(100dvh-4rem)]"}`}>
+            <div className={`flex flex-col items-center gap-4 transition-all duration-300 ${hasSearched ? "w-full" : ""}`}>
+                <h1 className={`text-4xl text-center font-bold transition-all duration-300 ${hasSearched ? "text-2xl" : ""}`}>
+                    Album Discovery Service
+                </h1>
+                <AlbumSearchbar inputChangeHandler={handleSearchInputChange} />
+            </div>
+            <div className="mt-8 w-full">{adaptiveContent}</div>
         </div>
     );
 }
