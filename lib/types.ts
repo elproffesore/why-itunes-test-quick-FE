@@ -36,3 +36,8 @@ export type ITunesAlbum = {
     primaryGenreName: string;
     isStreamable: boolean;
 };
+export type ITunesAPIFetchStatus<T> =
+    | { status: "idle" }
+    | { status: "searching" }
+    | { status: "success"; result: ITunesAPIResponse }
+    | { status: "error"; error: string };
